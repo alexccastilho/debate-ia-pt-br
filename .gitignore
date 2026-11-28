@@ -1,0 +1,10 @@
+.remember/
+.superpowers/
+dist/
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+tests/dados_pessoais.local.txt

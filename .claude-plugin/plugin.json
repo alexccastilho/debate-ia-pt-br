@@ -1,0 +1,13 @@
+{
+  "name": "debate-ia-pt-br",
+  "version": "1.0.0",
+  "description": "Debate adversário entre Claude e Gemini (Antigravity) em pt-BR: documentos com conferência em fonte oficial, planos e revisão de código.",
+  "author": {
+    "name": "Alex Camacho Castilho",
+    "url": "https://github.com/alexccastilho"
+  },
+  "homepage": "https://github.com/alexccastilho/debate-ia-pt-br",
+  "repository": "https://github.com/alexccastilho/debate-ia-pt-br",
+  "license": "MIT",
+  "keywords": ["pt-br", "debate", "revisao", "revisao-cruzada", "gemini", "antigravity", "fonte-oficial", "skill"]
+}

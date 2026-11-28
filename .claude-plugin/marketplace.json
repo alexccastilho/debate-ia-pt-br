@@ -1,0 +1,22 @@
+{
+  "name": "alexccastilho-debate",
+  "description": "Debate entre IAs em pt-BR, de Alex Camacho Castilho.",
+  "owner": {
+    "name": "Alex Camacho Castilho",
+    "url": "https://github.com/alexccastilho"
+  },
+  "plugins": [
+    {
+      "name": "debate-ia-pt-br",
+      "source": "./",
+      "description": "Debate adversário entre Claude e Gemini (Antigravity) em pt-BR: documentos com conferência em fonte oficial, planos e revisão de código.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "author": {
+        "name": "Alex Camacho Castilho",
+        "url": "https://github.com/alexccastilho"
+      },
+      "license": "MIT"
+    }
+  ]
+}
