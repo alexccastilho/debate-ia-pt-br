@@ -7,7 +7,9 @@ São duas skills:
 - **`debate-ia-pt-br`**: documentos, pareceres e fundamentações. O Gemini confere cada norma, precedente e dado lendo a fonte oficial (Planalto, tribunais, Câmara, Senado, Ministério Público). O Claude só aceita um "CONFIRMADA" quando há registro de que a página foi lida de fato.
 - **`debate-codigo-pt-br`**: código e planejamento. Na etapa 1, o Gemini critica o plano antes de desenvolver, refatorar, corrigir ou melhorar. Na etapa 2, revisa o código pronto antes de publicar. O Claude confere cada crítica no código, aceita ou rejeita com prova e debate o que sobrar.
 
-Nas duas skills o debate vai até o consenso ou até no máximo 3 rodadas. Se a divergência continuar, prevalece o Claude, e as duas posições aparecem no relatório.
+Nas duas skills o debate vai até não sobrar pendência de gravidade alta ou média, até deixar de render ou até no máximo 5 rodadas. Se a divergência continuar, prevalece o Claude, e as duas posições aparecem no relatório.
+
+A nota segue uma régua fixa de cinco critérios e não decide a parada. No fim, uma avaliação final sem a memória do debate dá a nota da versão final, que o relatório compara com a nota da rodada 1.
 
 ## Requisitos
 
@@ -45,6 +47,7 @@ O que vai para o Gemini sai do seu computador e vai para o Google.
 
 - O Planalto e outros órgãos podem mudar o bloqueio de acesso automatizado a qualquer momento. Quando uma página recusa, o item fica como "NÃO LOCALIZADA" e vai para a lista de não conferidos.
 - A lista de domínios aceitos fica em `scripts/fonte.py`. Sites onde qualquer pessoa publica (repositórios, páginas de pacotes, listas de e-mail) ficam de fora.
+- A avaliação final custa uma chamada a mais por debate. No código, o pior caso é de 12 chamadas. Você pode pedir um teto menor de rodadas ou dispensar a avaliação final.
 - O debate reduz erros, mas não substitui ler o texto oficial das normas centrais antes de protocolar uma peça.
 
 ## Licença

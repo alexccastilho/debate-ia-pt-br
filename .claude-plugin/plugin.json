@@ -1,6 +1,6 @@
 {
   "name": "debate-ia-pt-br",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Debate adversário entre Claude e Gemini (Antigravity) em pt-BR: documentos com conferência em fonte oficial, planos e revisão de código.",
   "author": {
     "name": "Alex Camacho Castilho",

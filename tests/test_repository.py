@@ -27,7 +27,7 @@ class RepositoryTest(unittest.TestCase):
         plugin = load_json(".claude-plugin/plugin.json")
         market = load_json(".claude-plugin/marketplace.json")
         self.assertEqual(plugin["name"], "debate-ia-pt-br")
-        self.assertEqual(plugin["version"], "1.0.0")
+        self.assertEqual(plugin["version"], "1.1.0")
         self.assertEqual(market["plugins"][0]["name"], "debate-ia-pt-br")
         self.assertEqual(market["plugins"][0]["version"], plugin["version"])
         self.assertEqual(plugin["license"], "MIT")
@@ -96,6 +96,12 @@ class RepositoryTest(unittest.TestCase):
         texto = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn(f"## {plugin['version']}", texto)
 
+    def test_readme_fala_do_teto_novo(self):
+        texto = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("5 rodadas", texto)
+        self.assertNotIn("3 rodadas", texto)
+        self.assertIn("avaliação final", texto)
+
     def test_zip(self):
         import importlib.util
         import tempfile
@@ -105,7 +111,8 @@ class RepositoryTest(unittest.TestCase):
         spec.loader.exec_module(build_zip)
         with tempfile.TemporaryDirectory() as d:
             caminho = build_zip.main(["--out", d])
-            self.assertEqual(Path(caminho).name, "debate-ia-pt-br-1.0.0.zip")
+            versao = load_json(".claude-plugin/plugin.json")["version"]
+            self.assertEqual(Path(caminho).name, f"debate-ia-pt-br-{versao}.zip")
             with zipfile.ZipFile(caminho) as zf:
                 self.assertEqual(zf.namelist(), ["debate-ia-pt-br/SKILL.md"])
                 dentro = zf.read("debate-ia-pt-br/SKILL.md")

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (2026-12-08)
+
+### Mudou
+
+- Teto de 5 rodadas (por etapa, no debate de código), no lugar de 3.
+- A parada passa a depender da lista de pendências: item de gravidade alta ou média em aberto, rejeição sem resposta e, no código, pedido de arquivo ou teste por atender. O debate também encerra quando uma rodada não traz progresso.
+- A nota segue uma régua de cinco critérios, de 0 a 2 cada um, com gravidade (alta, média, baixa) definida. Com item de gravidade alta a nota não passa de 6. A nota mede o trabalho e não decide a parada.
+- O relatório informa o motivo da parada, a nota de cada rodada e as rejeições sem resposta.
+
+### Novo
+
+- Avaliação final: uma chamada nova, sem a memória do debate e com o mesmo modelo, dá a nota da versão final pelo mesmo prompt da rodada 1. O relatório compara as duas notas e mostra as deduções que não se confirmaram.
+
 ## 1.0.0 (2026-11-27)
 
 Primeira versão como plugin do Claude Code, a partir da skill `debate-ia-pt-br` do claude.ai.
