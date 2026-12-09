@@ -39,10 +39,22 @@ class RepositoryTest(unittest.TestCase):
         self.assertLessEqual(len(campos["description"]), 1024)
         self.assertIn("debate-codigo-pt-br", campos["description"])
         for termo in ("revisor.py", "_fonte_oficial.py", "fontes_lidas", "humanizer-pt-br",
-                      "3 rodadas", "--modo documento", "violacoes", "prevalece"):
+                      "5 rodadas", "--modo documento", "violacoes", "prevalece"):
             self.assertIn(termo, corpo, termo)
         for proibido in ("Se estiver sem pesquisa na web", "humanizer-token-optimizer", "revisao.txt"):
             self.assertNotIn(proibido, corpo)
+        for termo in ("GRAVIDADE", "pendência", "Sem progresso", "não passa de 6",
+                      "Avaliação final", "sem `--conversa`", "--modelo",
+                      "Nunca invente nota", "sem resposta", "chat temporário",
+                      "retratação"):
+            self.assertIn(termo, corpo, termo)
+        for proibido in ("3 rodadas", "nenhuma mudança material"):
+            self.assertNotIn(proibido, corpo)
+        for criterio in ("exatidão de normas, precedentes e dados", "lógica da argumentação",
+                         "completude", "resposta às objeções previsíveis",
+                         "clareza e adequação ao objetivo"):
+            self.assertEqual(corpo.count(criterio), 1, criterio)
+        self.assertLess(corpo.index("Avaliação final"), corpo.index("Restaure os nomes reais"))
         for linha in corpo.splitlines():
             if "--dangerously-skip-permissions" in linha:
                 self.assertIn("Nunca", linha)
