@@ -64,9 +64,19 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(campos["name"], "debate-codigo-pt-br")
         self.assertLessEqual(len(campos["description"]), 1024)
         for termo in ("revisor.py", "--modo codigo", "Etapa 1", "Etapa 2", "CONCEDO",
-                      "MANTENHO", "3 rodadas", "Google", "prevalece", "--lista tecnica",
+                      "MANTENHO", "5 rodadas por etapa", "Google", "prevalece", "--lista tecnica",
                       "/code-review", "violacoes", "sigilo.py", "PEDIDOS DE ARQUIVO"):
             self.assertIn(termo, corpo, termo)
+        for termo in ("GRAVIDADE", "pendência", "Sem progresso", "não passa de 6",
+                      "Avaliação final", "sem `--conversa`", "--modelo",
+                      "Nunca invente nota", "sem resposta", "retratação",
+                      "RÉGUA DO PLANO", "RÉGUA DO CÓDIGO", "12 chamadas"):
+            self.assertIn(termo, corpo, termo)
+        self.assertNotIn("3 rodadas", corpo)
+        for criterio in ("premissas sobre o código existente", "riscos e efeitos colaterais",
+                         "completude e ordem dos passos", "correção e casos de borda",
+                         "aderência ao plano aprovado", "simplicidade e custo de manutenção"):
+            self.assertEqual(corpo.count(criterio), 1, criterio)
         self.assertNotIn("--projeto", corpo)
         for linha in corpo.splitlines():
             if "--dangerously-skip-permissions" in linha:

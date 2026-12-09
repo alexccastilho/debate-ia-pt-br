@@ -42,6 +42,35 @@ OBJETIVO: <o que o usuário quer, em termos de negócio>
 <conteúdo>
 ```
 
+Dois blocos fixos entram em todo prompt, sempre iguais (rodada 1, réplicas e avaliação final): GRAVIDADE e a régua da etapa.
+
+```
+GRAVIDADE de cada item:
+- alta: torna o resultado errado ou inseguro. Bug que dá resultado errado ou perde dado, falha de segurança explorável, passo do plano que quebra o que existe.
+- média: enfraquece sem invalidar. Caso de borda sem tratamento, teste faltando para comportamento alterado, risco sem mitigação.
+- baixa: forma, clareza, estilo, melhoria opcional.
+```
+
+```
+RÉGUA DO PLANO: cinco critérios, cada um de 0 a 2; a nota é a soma.
+1. premissas sobre o código existente
+2. riscos e efeitos colaterais
+3. simplicidade
+4. completude e ordem dos passos
+5. testes e segurança
+Em cada critério vale o pior item em aberto: alta = 0, média = 1, só baixa ou nenhum = 2. Com qualquer item de gravidade alta a nota não passa de 6. Informe a pontuação de cada critério e o número do item que justifica cada ponto perdido.
+```
+
+```
+RÉGUA DO CÓDIGO: cinco critérios, cada um de 0 a 2; a nota é a soma.
+1. correção e casos de borda
+2. segurança
+3. testes
+4. aderência ao plano aprovado
+5. simplicidade e custo de manutenção
+Em cada critério vale o pior item em aberto: alta = 0, média = 1, só baixa ou nenhum = 2. Com qualquer item de gravidade alta a nota não passa de 6. Informe a pontuação de cada critério e o número do item que justifica cada ponto perdido.
+```
+
 ## 2. Etapa 1: debate do plano
 
 Quando: o plano existe e nada foi implementado ainda (desenvolvimento, refatoração, correção, melhoria).
@@ -50,10 +79,10 @@ Envie, depois do cabeçalho e dos arquivos:
 
 ```
 ETAPA 1. Critique o plano abaixo à luz dos arquivos enviados.
-Responda em itens numerados, cada um com: arquivo e linha quando houver, GRAVIDADE (alta, média, baixa), o problema e a sugestão. Sem reescrever o plano.
-Cubra: A) premissas erradas sobre o código existente; B) riscos e efeitos colaterais (o que mais usa o que vai mudar); C) alternativa mais simples; D) passos faltando ou fora de ordem; E) testes faltando; F) segurança.
+<copie aqui os blocos GRAVIDADE e RÉGUA DO PLANO>
+Responda em itens numerados (1, 2, 3...), cada um com: arquivo e linha quando houver, GRAVIDADE, o problema e a sugestão. Sem reescrever o plano. Cubra os cinco critérios da régua, inclusive o que mais usa o que vai mudar e se há alternativa mais simples.
 PEDIDOS DE ARQUIVO e PEDIDOS DE TESTE, se houver.
-NOTA de 0 a 10.
+NOTA pela régua: pontuação de cada critério, com o número do item que justifica cada ponto perdido, e a soma.
 === PLANO ===
 ```
 
@@ -74,10 +103,10 @@ Quando: a implementação está pronta e antes de publicar (commit final, push, 
 
 ```
 ETAPA 2. Revise a implementação abaixo, usando os arquivos enviados como contexto.
-Responda em itens numerados, cada um com arquivo e linha, GRAVIDADE (alta, média, baixa), o problema, como reproduzir e a sugestão.
-Cubra: A) bugs e casos de borda; B) segurança; C) testes ausentes ou fracos; D) diferenças em relação ao plano aprovado; E) melhorias que valham o custo.
+<copie aqui os blocos GRAVIDADE e RÉGUA DO CÓDIGO>
+Responda em itens numerados (1, 2, 3...), cada um com arquivo e linha, GRAVIDADE, o problema, como reproduzir e a sugestão. Cubra os cinco critérios da régua; melhoria só se valer o custo.
 PEDIDOS DE ARQUIVO e PEDIDOS DE TESTE, se houver.
-NOTA de 0 a 10.
+NOTA pela régua: pontuação de cada critério, com o número do item que justifica cada ponto perdido, e a soma.
 === PLANO APROVADO ===
 <plano>
 === RESULTADO DOS TESTES ===
@@ -96,7 +125,8 @@ Arbitragem do código:
 ## 4. Réplica e parada (as duas etapas)
 
 ```
-RODADA N. Para cada item de REJEITO, responda CONCEDO ou MANTENHO em uma frase, com argumento novo ou prova. Depois aponte só os problemas que restarem e dê a nota.
+RODADA N. Para cada item de REJEITO, responda CONCEDO ou MANTENHO em uma frase, com argumento novo ou prova. Depois aponte só os itens que restarem, numerados a partir de <próximo número livre>, cada um com GRAVIDADE, e dê a nota pela régua.
+<copie aqui os blocos GRAVIDADE e a régua da etapa>
 ACEITO: 1. ... (o que mudou)
 REJEITO: R1. ... (motivo e prova)
 ARQUIVOS PEDIDOS: ... | RESULTADO DOS PEDIDOS DE TESTE: ...
@@ -104,16 +134,46 @@ ARQUIVOS PEDIDOS: ... | RESULTADO DOS PEDIDOS DE TESTE: ...
 ```
 
 - Inclua em REJEITO os erros do próprio revisor.
-- Parada: consenso, ou a mesma divergência repetida sem argumento novo, ou 3 rodadas por etapa. Divergência que sobra: prevalece o Claude, com as duas posições registradas.
+- A nota mede, não é meta: não mude ponto correto para subir a nota. Se a soma ou o teto da resposta não baterem com a régua, a nota vai ao relatório como veio, com a ressalva.
 - Cota esgotada ou rota fora do ar: registre e siga com o que tem.
 
-## 5. Relatório ao usuário
+**Parada.** Quem decide é a lista de pendências, não a nota. Pendência é:
+
+- item de gravidade alta ou média ainda não arbitrado, ou aceito e ainda não visto corrigido pelo revisor;
+- REJEITO de gravidade alta ou média sem resposta (CONCEDO ou MANTENHO);
+- PEDIDO DE ARQUIVO ou DE TESTE que você decidiu atender e ainda não enviou.
+
+Depois de arbitrar cada rodada, encerre a etapa no primeiro caso que valer:
+
+1. **Sem pendência.** Item de gravidade baixa não segura: aceite e corrija, ou rejeite, e registre sem abrir rodada.
+2. **Sem progresso.** Só da rodada 2 em diante: a resposta não resolveu pendência nem trouxe item de gravidade alta ou média, argumento novo ou pedido que você vá atender. Não vale enquanto houver REJEITO ignorado ainda por cobrar.
+3. **Teto:** 5 rodadas por etapa.
+
+- MANTENHO sem argumento novo vira divergência final já na primeira vez: deixa de ser pendência, prevalece o Claude, com as duas posições registradas.
+- REJEITO ignorado: cobre uma vez na rodada seguinte. Ignorado de novo, ou no teto, vai ao relatório como "sem resposta".
+- No pior caso são 12 chamadas (duas etapas de 5 rodadas mais a avaliação final de cada uma). O usuário pode pedir teto menor ou dispensar a avaliação final.
+
+## 5. Avaliação final (as duas etapas)
+
+Depois da parada de cada etapa. Ela dá a nota da versão final sem a memória do debate.
+
+- Chamada nova: o comando da seção 1 sem `--conversa` e com `--modelo <modelo da rodada 1>`.
+- Prompt: o mesmo da rodada 1 da etapa, inteiro, com a versão final. Não diga que houve debate.
+  - Etapa 1: cabeçalho, arquivos de contexto, arquivos pedidos e atendidos no debate, plano final.
+  - Etapa 2: cabeçalho, arquivos como estão agora, pedidos atendidos, plano aprovado, saída dos testes rodados de novo, diff final.
+- Nota inicial é a da rodada 1; nota final é a desta chamada.
+- Confira as deduções das duas notas como qualquer achado. No relatório, a nota aparece como veio e, ao lado, as deduções que não se confirmaram, com a prova. Não recalcule a nota.
+- Não conta como rodada nem reabre o debate. Item de gravidade alta que apareça só aqui e se confirme: corrija, rode a suíte de novo e registre "ajuste depois da avaliação final", avisando que a nota é anterior a ele.
+- Dispensada quando o debate não mudou nada ou só mudou por itens de gravidade baixa: vale a nota da última rodada, e o relatório diz que não houve avaliação separada. Nota que subiu sem edição por item de gravidade alta ou média é retratação do revisor, não melhora do trabalho: registre assim.
+- `violacoes` não vazio: descarte e avise o usuário. Rodada perdida, cota ou rota fora do ar: registre "sem avaliação final" e mostre as notas da própria conversa, identificadas como tais. Nunca invente nota.
+
+## 6. Relatório ao usuário
 
 Curto, em pt-BR, ao fim de cada etapa:
 
 1. Aceitos: o que mudou no plano ou no código.
 2. Rejeitados: o que e por quê, em uma linha cada.
 3. Divergências finais: as duas posições e a decisão do Claude.
-4. Registro: modelo, rodadas, nota inicial e final, arquivos enviados e pedidos atendidos, fontes técnicas lidas e qualquer falha (rodada perdida, violação).
+4. Registro: modelo, rodadas usadas e motivo da parada (sem pendência, sem progresso ou teto), nota de cada rodada, nota inicial e final por critério com as deduções não confirmadas, rejeições sem resposta, arquivos enviados e pedidos atendidos, fontes técnicas lidas e qualquer falha (rodada perdida, violação).
 
 Apague os arquivos de prompt ao terminar.
