@@ -150,7 +150,8 @@ Depois de arbitrar cada rodada, encerre a etapa no primeiro caso que valer:
 3. **Teto:** 5 rodadas por etapa.
 
 - MANTENHO sem argumento novo vira divergência final já na primeira vez: deixa de ser pendência, prevalece o Claude, com as duas posições registradas.
-- REJEITO ignorado: cobre uma vez na rodada seguinte. Ignorado de novo, ou no teto, vai ao relatório como "sem resposta".
+- MANTENHO com argumento novo: arbitre de novo. Se aceitar, o item volta a ser pendência até o revisor ver a correção. Se rejeitar, é um REJEITO novo, pendente de resposta.
+- REJEITO ignorado: cobre uma vez na rodada seguinte. Ignorado de novo, deixa de ser pendência e vai ao relatório como "sem resposta". O que ficar sem resposta por causa do teto vai como "sem resposta (teto)".
 - No pior caso são 12 chamadas (duas etapas de 5 rodadas mais a avaliação final de cada uma). O usuário pode pedir teto menor ou dispensar a avaliação final.
 
 ## 5. Avaliação final (as duas etapas)
@@ -161,9 +162,10 @@ Depois da parada de cada etapa. Ela dá a nota da versão final sem a memória d
 - Prompt: o mesmo da rodada 1 da etapa, inteiro, com a versão final. Não diga que houve debate.
   - Etapa 1: cabeçalho, arquivos de contexto, arquivos pedidos e atendidos no debate, plano final.
   - Etapa 2: cabeçalho, arquivos como estão agora, pedidos atendidos, plano aprovado, saída dos testes rodados de novo, diff final.
+  - Os arquivos pedidos no debate entram em `=== ARQUIVOS ===` como arquivos comuns, e o resultado dos testes pedidos entra junto da saída dos testes. PEDIDOS que vierem nesta chamada não são atendidos: registre.
 - Nota inicial é a da rodada 1; nota final é a desta chamada.
 - Confira as deduções das duas notas como qualquer achado. No relatório, a nota aparece como veio e, ao lado, as deduções que não se confirmaram, com a prova. Não recalcule a nota.
-- Não conta como rodada nem reabre o debate. Item de gravidade alta que apareça só aqui e se confirme: corrija, rode a suíte de novo e registre "ajuste depois da avaliação final", avisando que a nota é anterior a ele.
+- Não conta como rodada nem reabre o debate. Item de gravidade alta que apareça só aqui e se confirme: corrija (na etapa 2, rode a suíte de novo) e registre "ajuste depois da avaliação final", avisando que a nota é anterior a ele.
 - Dispensada quando o debate não mudou nada ou só mudou por itens de gravidade baixa: vale a nota da última rodada, e o relatório diz que não houve avaliação separada. Nota que subiu sem edição por item de gravidade alta ou média é retratação do revisor, não melhora do trabalho: registre assim.
 - `violacoes` não vazio: descarte e avise o usuário. Rodada perdida, cota ou rota fora do ar: registre "sem avaliação final" e mostre as notas da própria conversa, identificadas como tais. Nunca invente nota.
 

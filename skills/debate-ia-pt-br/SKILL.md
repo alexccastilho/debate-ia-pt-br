@@ -124,14 +124,15 @@ Depois de arbitrar cada rodada, encerre no primeiro caso que valer:
 3. **Teto:** 5 rodadas.
 
 - MANTENHO sem argumento novo vira divergência final já na primeira vez: deixa de ser pendência, prevalece o Claude, com as duas posições registradas na entrega.
-- REJEITO ignorado: cobre uma vez na rodada seguinte. Ignorado de novo, ou no teto, vai ao relatório como "sem resposta".
+- MANTENHO com argumento novo: arbitre de novo. Se aceitar, o item volta a ser pendência até o revisor ver a correção. Se rejeitar, é um REJEITO novo, pendente de resposta.
+- REJEITO ignorado: cobre uma vez na rodada seguinte. Ignorado de novo, deixa de ser pendência e vai ao relatório como "sem resposta". O que ficar sem resposta por causa do teto vai como "sem resposta (teto)".
 - O usuário pode pedir teto menor ou dispensar a avaliação final.
 
 ## 7. Avaliação final
 
 Depois da parada e antes do fecho, com o texto ainda sob os rótulos de sigilo. Ela dá a nota da versão final sem a memória do debate.
 
-- Chamada nova: o comando do passo 2 sem `--conversa` e com `--modelo <modelo da rodada 1>`. Nas rotas (b) e (c): chamada MCP nova, ou conversa nova no navegador.
+- Chamada nova: o comando do passo 2 sem `--conversa` e com `--modelo <modelo da rodada 1>`. Nas rotas (b) e (c): chamada MCP nova (sem reaproveitar sessão, se a ferramenta guardar memória), ou conversa nova no navegador, no mesmo modelo e nível de raciocínio da rodada 1. Se não der, registre o modelo usado.
 - Prompt: o mesmo da rodada 1, inteiro, com o texto final no lugar da V1. Não diga que houve debate.
 - Nota inicial é a da rodada 1; nota final é a desta chamada.
 - Confira as deduções das duas notas como qualquer crítica (passo 5). No relatório, a nota aparece como veio e, ao lado, as deduções que não se confirmaram, com a prova. Não recalcule a nota.

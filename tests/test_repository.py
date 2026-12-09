@@ -55,6 +55,14 @@ class RepositoryTest(unittest.TestCase):
                          "clareza e adequação ao objetivo"):
             self.assertEqual(corpo.count(criterio), 1, criterio)
         self.assertLess(corpo.index("Avaliação final"), corpo.index("Restaure os nomes reais"))
+        for termo in ("GRAVIDADE de cada item", "sob os rótulos de sigilo", "chamada MCP nova",
+                      "mesmo modelo e nível de raciocínio", "MANTENHO com argumento novo",
+                      "Ignorado de novo, deixa de ser pendência", "sem resposta (teto)"):
+            self.assertIn(termo, corpo, termo)
+        for proibido in ("consenso", "0 a 10"):
+            self.assertNotIn(proibido, corpo)
+        # The scale is written once and copied into round 1 and the reply prompt.
+        self.assertEqual(corpo.count("copie aqui os blocos"), 2)
         for linha in corpo.splitlines():
             if "--dangerously-skip-permissions" in linha:
                 self.assertIn("Nunca", linha)
@@ -77,6 +85,15 @@ class RepositoryTest(unittest.TestCase):
                          "completude e ordem dos passos", "correção e casos de borda",
                          "aderência ao plano aprovado", "simplicidade e custo de manutenção"):
             self.assertEqual(corpo.count(criterio), 1, criterio)
+        for termo in ("GRAVIDADE de cada item", "testes e segurança",
+                      "PEDIDO DE ARQUIVO ou DE TESTE que você decidiu atender",
+                      "MANTENHO com argumento novo", "Ignorado de novo, deixa de ser pendência",
+                      "sem resposta (teto)", "como arquivos comuns", "na etapa 2, rode a suíte"):
+            self.assertIn(termo, corpo, termo)
+        for proibido in ("consenso", "0 a 10"):
+            self.assertNotIn(proibido, corpo)
+        # The scales are written once and copied into both stages and the reply prompt.
+        self.assertEqual(corpo.count("copie aqui os blocos"), 3)
         self.assertNotIn("--projeto", corpo)
         for linha in corpo.splitlines():
             if "--dangerously-skip-permissions" in linha:
