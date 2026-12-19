@@ -1,5 +1,7 @@
 # Debate IA PT-BR
 
+**Português** | [English](README.en.md) | [Español](README.es.md)
+
 Plugin do Claude Code em que o Gemini (pelo Antigravity) faz revisão adversária do trabalho do Claude, em português do Brasil. O Claude escreve e decide. O Gemini só critica.
 
 São duas skills:
@@ -28,12 +30,23 @@ No Claude Code:
 
 Se você também usa a skill `debate-ia-pt-br` no claude.ai, desative a cópia sincronizada no Claude Code para não ter duas versões com o mesmo nome. Para usar no claude.ai, baixe o ZIP da [última versão](https://github.com/alexccastilho/debate-ia-pt-br/releases) e envie na área de Skills das configurações do claude.ai. No claude.ai não há `agy`: a skill usa uma ferramenta MCP do Gemini ou o navegador, e o registro de leitura fica a cargo do Claude.
 
-## Como pedir
+Para atualizar depois, rode no terminal e reinicie o Claude Code:
+
+```
+claude plugin marketplace update alexccastilho-debate
+claude plugin update debate-ia-pt-br@alexccastilho-debate
+```
+
+## Como usar
+
+Peça em linguagem comum, dentro do Claude Code:
 
 - "Escreva o parecer sobre X **com debate**."
 - "**Tira a prova com o Gemini** neste texto."
 - "**Debate o plano** com o Antigravity antes de começar."
 - "Antes de publicar, faz uma **revisão cruzada** do código com o Gemini."
+
+O passo a passo, com exemplos, leitura do relatório e solução de problemas, está no [guia de uso](docs/uso.md).
 
 ## Sigilo
 

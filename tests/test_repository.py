@@ -119,6 +119,29 @@ class RepositoryTest(unittest.TestCase):
         self.assertNotIn("3 rodadas", texto)
         self.assertIn("avaliação final", texto)
 
+    def test_documentacao_em_tres_idiomas(self):
+        import re
+        for grupo in (("README.md", "README.en.md", "README.es.md"),
+                      ("docs/uso.md", "docs/usage.en.md", "docs/uso.es.md")):
+            textos = {n: (ROOT / n).read_text(encoding="utf-8") for n in grupo}
+            # Same structure and same commands in every language (comments aside).
+            formas = []
+            for texto in textos.values():
+                blocos = re.findall(r"^```\n(.*?)^```", texto, re.S | re.M)
+                comandos = [l for b in blocos for l in b.splitlines() if l and not l.startswith("#")]
+                fora = re.sub(r"^```\n.*?^```", "", texto, flags=re.S | re.M)
+                formas.append((len(re.findall(r"^## ", fora, re.M)),
+                               len(re.findall(r"^\|", fora, re.M)), comandos))
+            self.assertEqual(formas[0], formas[1], grupo[1])
+            self.assertEqual(formas[0], formas[2], grupo[2])
+            for nome, texto in textos.items():
+                self.assertRegex(texto, r"5 (rodadas|rounds|rondas)", nome)
+                for outro in grupo:
+                    if outro != nome:
+                        self.assertIn(f"]({Path(outro).name})", texto, nome)
+                for alvo in re.findall(r"\]\((?!https?://)([^)#]+)", texto):
+                    self.assertTrue(((ROOT / nome).parent / alvo).is_file(), f"{nome}: {alvo}")
+
     def test_zip(self):
         import importlib.util
         import tempfile

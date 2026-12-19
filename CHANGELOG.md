@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado
+
+### Documentação
+
+- README em português, inglês e espanhol.
+- Guia de uso nos três idiomas (`docs/uso.md`, `docs/usage.en.md`, `docs/uso.es.md`): exemplos de pedido, leitura do relatório, problemas comuns e uso dos scripts no terminal. O funcionamento do plugin não mudou.
+
 ## 1.1.0 (2026-12-08)
 
 ### Mudou
