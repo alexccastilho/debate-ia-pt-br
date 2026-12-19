@@ -27,7 +27,7 @@ class RepositoryTest(unittest.TestCase):
         plugin = load_json(".claude-plugin/plugin.json")
         market = load_json(".claude-plugin/marketplace.json")
         self.assertEqual(plugin["name"], "debate-ia-pt-br")
-        self.assertEqual(plugin["version"], "1.1.0")
+        self.assertEqual(plugin["version"], "1.1.1")
         self.assertEqual(market["plugins"][0]["name"], "debate-ia-pt-br")
         self.assertEqual(market["plugins"][0]["version"], plugin["version"])
         self.assertEqual(plugin["license"], "MIT")

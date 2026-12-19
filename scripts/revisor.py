@@ -122,7 +122,7 @@ MSG_SEM_PYTHON = ("O comando python não está no PATH: o revisor não conseguir
 
 def _erro_de_texto(texto: str) -> str | None:
     baixo = texto.lower()
-    if "authentication required" in baixo or "not logged in" in baixo:
+    if any(f in baixo for f in ("authentication required", "not logged in", "please sign in")):
         return MSG_LOGIN
     if "quota" in baixo or "resource_exhausted" in baixo or "cota" in baixo:
         return MSG_COTA

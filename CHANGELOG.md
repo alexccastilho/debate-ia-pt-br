@@ -1,6 +1,10 @@
 # Changelog
 
-## Não lançado
+## 1.1.1 (2026-12-18)
+
+### Corrigido
+
+- Sem login no `agy` 1.6, o `revisor.py` dizia "nenhum modelo Gemini disponível". Agora pede para abrir o `agy` e entrar na conta.
 
 ### Documentação
 

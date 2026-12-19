@@ -281,6 +281,13 @@ class ExecutarTest(unittest.TestCase):
         self.assertEqual(r["erro"], revisor.MSG_LOGIN)
         self.assertEqual(len(rodar.chamadas), 1)
 
+    def test_models_sem_login_frase_do_agy_1_6(self):
+        rodar = FakeRun(["Fetching available models...\nError: Please sign in to view "
+                         "available models. Launch the CLI without arguments to sign in.\n"])
+        r = revisor.executar("documento", self.prompt, None, None, rodar=rodar)
+        self.assertEqual(r["erro"], revisor.MSG_LOGIN)
+        self.assertEqual(len(rodar.chamadas), 1)
+
     def test_sem_python_no_path(self):
         rodar = FakeRun([])
         real = revisor.shutil.which
